@@ -140,5 +140,77 @@ ingestion_endpoint_tls_client_profile_url & client_endpoint_tls_client_profile_u
 availability_zone_url: `apic availability-zones:list -s <server> -o admin`  
 org_url: `apic orgs:list -s <server> --my`  
 
+## 1.9	Create new APIM ADMIN user  
+To verify whether the ADMIN user has been created in APIM: 
+`apic users:list -s <server> -o admin --user-registry api-manager-lur`  
+
+If ADMIN user is not listed, then create:  
+`apic users:create -s <server> -o admin --user-registry api-manager-lur create-apim-user.yaml`  
+
+Sample create-apim-user.yaml:  
+```
+type: user
+name: admin
+title: admin
+state: enabled
+identity_provider: default-idp-2
+username: admin
+email: someemail@email.com
+first_name: first
+last_name: last
+metadata:
+  name: admin
+  username: admin
+```  
+
+## 1.10	Create Provider Org  
+`apic orgs:create new_org.yaml -s server`  
+
+Sample new_org.yaml:  
+
+```
+type: org
+api_version: 2.0.0
+name: new-org
+title: new org
+state: enabled
+org_type: provider
+owner_url: >-
+  https://cloud.192.168.1.21.nip.io/api/user-registries/6ec7d8cc-29f9-4c90-beb1-6f07871f67c8/ea9516b4-2dd0-4b51-9ef8-85451582f300/users/8843d6f5-e1ef-4ea5-9be0-e132f21fbd7c
+```  
+
+Dependent calls:  
+owner_url: `apic users:list -s <server> -o admin --user-registry api-manager-lur`  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 # APIM Configurations
+
+[in progress]
