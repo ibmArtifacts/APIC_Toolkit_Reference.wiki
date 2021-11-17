@@ -1,18 +1,18 @@
 # Cloud Configurations
-##  1.1	Login
-`apic login -s <server> --realm <admin/default-idp-1> --username <username> --password <password>`
+##  Cloud Manager Login
+`apic login -s <cm_url> --realm <admin/default-idp-1> --username <username> --password <password>`
 
 How to get the realm: `apic identity-providers:list -s <server> --scope admin|provider`
 
-## 1.2	Reset Password
+## Reset Password
 `apic me:change-password -s server CHANGE_PASSWORD.yaml`
 
-Content of CHANGE_PASSWORD.yaml:
+Sample CHANGE_PASSWORD.yaml:
 
 current_password: OLD_PASSWORD  
 password: NEW_PASSWORD  
 
-## 1.3	Create Keystore  
+## Create Keystore  
 `apic keystores:create -s dev2-apim.dvi1.ahfctoolkit.com -o admin keystore.json`
 
 Sample keystore.json:  
@@ -27,7 +27,7 @@ NOTICE: the private key and public cert content must be converted properly with 
 }  
 ```
 
-## 1.4	Create TLS Profile  
+## Create TLS Profile  
 `apic tls-server-profiles:create -s <server> -o admin new-server-profile.yaml`
 
 Sample new-server-profile.yaml:  
@@ -83,7 +83,7 @@ Dependent calls:
 keystore_url: `apic keystores:list -s <server> -o admin`  
 truststore_url: `apic truststores:list -s <server> -o admin`  
 
-## 1.6	Topology: Register v5c Gateway Service
+## Topology: Register v5c Gateway Service
 `apic gateway-services:create -s <server> -o admin --availability-zone <availability-zone-default> v5c-gateway-service.yaml`  
 
 Sample v5c-gateway-service.yaml:
@@ -114,7 +114,7 @@ tls_server_profile_url: `apic tls-server-profiles:list-all -s <server> -o admin`
 availability_zone_url: `apic availability-zones:list -s <server> -o admin`  
 org_url: `apic orgs:list -s <server> --my`  
 
-## 1.7	Topology: Associate Analytics Service  
+## Topology: Associate Analytics Service  
 `apic analytics-services:create -s server -o admin --availability-zone <availability-zone-default> analytics.yaml`  
 
 Sample analytics.yaml:  
@@ -140,7 +140,7 @@ ingestion_endpoint_tls_client_profile_url & client_endpoint_tls_client_profile_u
 availability_zone_url: `apic availability-zones:list -s <server> -o admin`  
 org_url: `apic orgs:list -s <server> --my`  
 
-## 1.9	Create new APIM ADMIN user  
+## Create new APIM ADMIN user  
 To verify whether the ADMIN user has been created in APIM: 
 `apic users:list -s <server> -o admin --user-registry api-manager-lur`  
 
@@ -163,7 +163,7 @@ metadata:
   username: admin
 ```  
 
-## 1.10	Create Provider Org  
+## Create Provider Org  
 `apic orgs:create new_org.yaml -s server`  
 
 Sample new_org.yaml:  
@@ -184,8 +184,117 @@ owner_url: `apic users:list -s <server> -o admin --user-registry api-manager-lur
 
 # APIM Configurations
 
-## 2.1	Login  
-`apic login -s <server> --realm <provider/default-idp-2> --username <username> --password <password>`  
+## API Manager Login  
+`apic login -s <apim_url> --realm <provider/default-idp-2> --username <username> --password <password>`  
 How to get the realm: `apic identity-providers:list -s <server> --scope admin|provider`  
 
+## Create Catalog
+`apic catalogs:create -s dev2-apim.dvi1.ahfctoolkit.com -o sfni catalog_create.yaml`  
+
+Sample catalog_create.yaml:  
+```
+name: test
+title: test
+summary: test catalog
+```
+
+##	Attach gateway to new catalog  
+
+NOTE: If the “Catalog defaults” in the CM is set with a gateway already, then you will see the error  
+*Error: The Configured Gateway Service cannot be created with name ‘name_of_gateway’. Another resource of type configured_gateway_service (id: 65932f1d-4335-4b53-afc0-e39f6639b09d) already exists with the same name.*  
+
+`apic configured-gateway-services:create -s <server> -o <provider_org> -c <catalog> --scope catalog configured-v5-eat-gateway.yaml`
+
+Sample configured-v5-east-gateway.yaml:  
+```
+type: configured_gateway_service
+gateway_service_url: https://dev2-apim.dvi1.ahfctoolkit.com/api/orgs/57849fb1-34f7-45d4-beef-bf56aa1a0a86/gateway-services/34494951-2111-4de8-b64a-c5d4076cba31
+```
+
+Dependent calls:  
+gateway_service_url: `apic gateway-services:list -s <server> -o admin --availability-zone <availability-zone> --scope org`  
+NOTE: The *–-availability-zone* name should be used, and not the title of the availability-zone.  
+
+##	Create Consumer Org  
+`apic consumer-orgs:create -s dev2-apim.dvi1.ahfctoolkit.com -o sfni -c test corg_create.yaml`  
+
+Sample corg_create.yaml:  
+```
+name: corg-test
+title: corg-test
+owner_url: https://dev2-apim.dvi1.ahfctoolkit.com/api/user-registries/57849fb1-34f7-45d4-beef-bf56aa1a0a86/dbb1223b-3266-4a16-ae0c-e631df57c73d/users/f246cbaa-9082-4e83-8208-68c677da3323
+```  
+
+Dependent calls:  
+owner_url: `apic users:list -s <server> -o <provider_org> -c <catalog> --scope catalog`  
+
+
+
+
+
+
+
 [in progress]
+2.7	Create Application
+apic apps:create -s <server> -o <provider_org> -c <catalog> --consumer-org <consumer_org> appcred.yaml
+
+appcred.yaml:
+type: app
+api_version: 2.0.0
+name: testapp
+title: testapp
+state: enabled
+client_secret: mySecret
+client_id: myId
+catalog_url: https://dev2-apim.dvi1.ahfctoolkit.com/api/catalogs/57849fb1-34f7-45d4-beef-bf56aa1a0a86/b29e80ce-17ed-4c40-a0f3-583fea95a6d1
+consumer_org_url: https://dev2-apim.dvi1.ahfctoolkit.com/api/consumer-orgs/57849fb1-34f7-45d4-beef-bf56aa1a0a86/b29e80ce-17ed-4c40-a0f3-583fea95a6d1/a69d8a4c-c504-44bb-8767-c1a4b4b03bfb
+
+Dependent calls:
+catalog url: apic catalogs:list -s <server> -o <provider_org>
+consumer_org_url: apic consumer-orgs:list -s <server> -o <provider_org> -c <catalog>
+
+2.8	Replace Product
+
+2.9	Create Subscriptions
+apic subscriptions:create –s <server> –o <provider_org> –c <catalog> --app <application_name> –-consumer-org <consumer_organization> create_subscription.yaml
+
+Sample create_subscription.yaml
+plan: default-plan
+product_url: https://dev2-apim.dvi1.ahfctoolkit.com/api/catalogs/57849fb1-34f7-45d4-beef-bf56aa1a0a86/b29e80ce-17ed-4c40-a0f3-583fea95a6d1/products/3d7e8f5c-c7a6-4905-8c30-d61e3c6ec7ba
+
+Dependent calls:
+product_url: apic products:list-all -s <server> -o <provider_org> -c <catalog> --scope catalog
+2.10	Migrating Subscriptions
+apic products:migrate-subscriptions -s <server> -o <provider_org> --scope catalog <product_name:version> migrate_subscription_subset_file
+
+
+Dependent calls:
+List Products (if needed): apic products:list-all -s <server> -o <provider_org> -c <catalog> --scope catalog
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
