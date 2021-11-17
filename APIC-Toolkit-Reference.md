@@ -182,35 +182,10 @@ owner_url: >-
 Dependent calls:  
 owner_url: `apic users:list -s <server> -o admin --user-registry api-manager-lur`  
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 # APIM Configurations
+
+## 2.1	Login  
+`apic login -s <server> --realm <provider/default-idp-2> --username <username> --password <password>`  
+How to get the realm: `apic identity-providers:list -s <server> --scope admin|provider`  
 
 [in progress]
