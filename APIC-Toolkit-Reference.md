@@ -2,7 +2,7 @@
 ##  Cloud Manager Login
 `apic login -s <cm_url> --realm <admin/default-idp-1> --username <username> --password <password>`
 
-How to get the realm: `apic identity-providers:list -s <cm_url>--scope admin|provider`
+How to get the realm: `apic identity-providers:list -s <cm_url> --scope admin|provider`
 
 ## Reset Password
 `apic me:change-password -s server CHANGE_PASSWORD.yaml`
@@ -30,7 +30,7 @@ NOTICE: the private key and public cert content must be converted properly with 
 ```
 
 ## Create TLS Profile  
-`apic tls-server-profiles:create -s <cm_url>-o admin new-server-profile.yaml`
+`apic tls-server-profiles:create -s <cm_url> -o admin new-server-profile.yaml`
 
 Sample new-server-profile.yaml:  
 ```
@@ -82,11 +82,11 @@ visibility:
   type: private  
 ```
 Dependent calls:  
-keystore_url: `apic keystores:list -s <cm_url>-o admin`  
-truststore_url: `apic truststores:list -s <cm_url>-o admin`  
+keystore_url: `apic keystores:list -s <cm_url> -o admin`  
+truststore_url: `apic truststores:list -s <cm_url> -o admin`  
 
 ## Topology: Register v5c Gateway Service
-`apic gateway-services:create -s <cm_url>-o admin --availability-zone <availability-zone-default> v5c-gateway-service.yaml`  
+`apic gateway-services:create -s <cm_url> -o admin --availability-zone <availability-zone-default> v5c-gateway-service.yaml`  
 
 Sample v5c-gateway-service.yaml:
 ```
@@ -111,10 +111,10 @@ org_url: >-
   https://cloud.192.168.1.21.nip.io/api/orgs/6ec7d8cc-29f9-4c90-beb1-6f07871f67c8
 ```
 Dependent calls:  
-tls_client_profile_url: `apic tls-client-profiles:list-all -s <cm_url>-o admin`  
-tls_server_profile_url: `apic tls-server-profiles:list-all -s <cm_url>-o admin`  
-availability_zone_url: `apic availability-zones:list -s <cm_url>-o admin`  
-org_url: `apic orgs:list -s <cm_url>--my`  
+tls_client_profile_url: `apic tls-client-profiles:list-all -s <cm_url> -o admin`  
+tls_server_profile_url: `apic tls-server-profiles:list-all -s <cm_url> -o admin`  
+availability_zone_url: `apic availability-zones:list -s <cm_url> -o admin`  
+org_url: `apic orgs:list -s <cm_url> --my`  
 
 ## Topology: Associate Analytics Service  
 `apic analytics-services:create -s server -o admin --availability-zone <availability-zone-default> analytics.yaml`  
@@ -138,16 +138,16 @@ org_url: >-
   https://cloud.192.168.1.21.nip.io/api/orgs/6ec7d8cc-29f9-4c90-beb1-6f07871f67c8
 ```
 Dependent calls:  
-ingestion_endpoint_tls_client_profile_url & client_endpoint_tls_client_profile_url: `apic tls-client-profiles:list-all -s <cm_url>-o admin`  
-availability_zone_url: `apic availability-zones:list -s <cm_url>-o admin`  
-org_url: `apic orgs:list -s <cm_url>--my`  
+ingestion_endpoint_tls_client_profile_url & client_endpoint_tls_client_profile_url: `apic tls-client-profiles:list-all -s <cm_url> -o admin`  
+availability_zone_url: `apic availability-zones:list -s <cm_url> -o admin`  
+org_url: `apic orgs:list -s <cm_url> --my`  
 
 ## Create new APIM ADMIN user  
 To verify whether the ADMIN user has been created in APIM: 
-`apic users:list -s <cm_url>-o admin --user-registry api-manager-lur`  
+`apic users:list -s <cm_url> -o admin --user-registry api-manager-lur`  
 
 If ADMIN user is not listed, then create:  
-`apic users:create -s <cm_url>-o admin --user-registry api-manager-lur create-apim-user.yaml`  
+`apic users:create -s <cm_url> -o admin --user-registry api-manager-lur create-apim-user.yaml`  
 
 Sample create-apim-user.yaml:  
 ```
@@ -182,7 +182,7 @@ owner_url: >-
 ```  
 
 Dependent calls:  
-owner_url: `apic users:list -s <cm_url>-o admin --user-registry api-manager-lur`  
+owner_url: `apic users:list -s <cm_url> -o admin --user-registry api-manager-lur`  
 
 # APIM Toolkit Commands  
 
