@@ -37,7 +37,7 @@ version: 1.0.0
 title: New TLS client profile  
 summary: New TLS client profile  
 protocols:  
-  - tls_v1.2  
+  \- tls_v1.2  
 ciphers:  
   \- ECDHE_ECDSA_WITH_AES_256_GCM_SHA384  
   \- ECDHE_RSA_WITH_AES_256_GCM_SHA384  
