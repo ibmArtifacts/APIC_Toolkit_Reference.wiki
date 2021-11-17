@@ -29,7 +29,7 @@ NOTICE: the private key and public cert content must be converted properly with 
 `apic tls-server-profiles:create -s <server> -o admin new-server-profile.yaml`
 
 new-server-profile.yaml:  
-  
+    
 type: tls_server_profile  
 api_version: 2.0.0  
 name: new-client-profile  
@@ -37,45 +37,45 @@ version: 1.0.0
 title: New TLS client profile  
 summary: New TLS client profile  
 protocols:  
-  \- tls_v1.2  
+&nbsp;  \- tls_v1.2  
 ciphers:  
-  \- ECDHE_ECDSA_WITH_AES_256_GCM_SHA384  
-  \- ECDHE_RSA_WITH_AES_256_GCM_SHA384  
-  \- ECDHE_ECDSA_WITH_AES_256_CBC_SHA384  
-  \- ECDHE_RSA_WITH_AES_256_CBC_SHA384  
-  \- ECDHE_ECDSA_WITH_AES_256_CBC_SHA  
-  \- ECDHE_RSA_WITH_AES_256_CBC_SHA  
-  \- DHE_DSS_WITH_AES_256_GCM_SHA384  
-  \- DHE_RSA_WITH_AES_256_GCM_SHA384  
-  \- DHE_RSA_WITH_AES_256_CBC_SHA256  
-  \- DHE_DSS_WITH_AES_256_CBC_SHA256  
-  \- DHE_RSA_WITH_AES_256_CBC_SHA  
-  \- DHE_DSS_WITH_AES_256_CBC_SHA  
-  \- RSA_WITH_AES_256_GCM_SHA384  
-  \- RSA_WITH_AES_256_CBC_SHA256  
-  \- RSA_WITH_AES_256_CBC_SHA  
-  \- ECDHE_ECDSA_WITH_AES_128_GCM_SHA256  
-  \- ECDHE_RSA_WITH_AES_128_GCM_SHA256  
-  \- ECDHE_ECDSA_WITH_AES_128_CBC_SHA256  
-  \- ECDHE_RSA_WITH_AES_128_CBC_SHA256  
-  \- ECDHE_ECDSA_WITH_AES_128_CBC_SHA  
-  \- ECDHE_RSA_WITH_AES_128_CBC_SHA  
-  \- DHE_DSS_WITH_AES_128_GCM_SHA256  
-  \- DHE_RSA_WITH_AES_128_GCM_SHA256  
-  \- DHE_RSA_WITH_AES_128_CBC_SHA256  
-  \- DHE_DSS_WITH_AES_128_CBC_SHA256  
-  \- DHE_RSA_WITH_AES_128_CBC_SHA  
-  \- DHE_DSS_WITH_AES_128_CBC_SHA  
-  \- RSA_WITH_AES_128_GCM_SHA256  
-  \- RSA_WITH_AES_128_CBC_SHA256  
-  \- RSA_WITH_AES_128_CBC_SHA  
+&nbsp;  \- ECDHE_ECDSA_WITH_AES_256_GCM_SHA384  
+&nbsp;  \- ECDHE_RSA_WITH_AES_256_GCM_SHA384  
+&nbsp;  \- ECDHE_ECDSA_WITH_AES_256_CBC_SHA384  
+&nbsp;  \- ECDHE_RSA_WITH_AES_256_CBC_SHA384  
+&nbsp;  \- ECDHE_ECDSA_WITH_AES_256_CBC_SHA  
+&nbsp;  \- ECDHE_RSA_WITH_AES_256_CBC_SHA  
+&nbsp;  \- DHE_DSS_WITH_AES_256_GCM_SHA384  
+&nbsp;  \- DHE_RSA_WITH_AES_256_GCM_SHA384  
+&nbsp;  \- DHE_RSA_WITH_AES_256_CBC_SHA256  
+&nbsp;  \- DHE_DSS_WITH_AES_256_CBC_SHA256  
+&nbsp;  \- DHE_RSA_WITH_AES_256_CBC_SHA  
+&nbsp;  \- DHE_DSS_WITH_AES_256_CBC_SHA  
+&nbsp;  \- RSA_WITH_AES_256_GCM_SHA384  
+&nbsp;  \- RSA_WITH_AES_256_CBC_SHA256  
+&nbsp;  \- RSA_WITH_AES_256_CBC_SHA  
+&nbsp;  \- ECDHE_ECDSA_WITH_AES_128_GCM_SHA256  
+&nbsp;  \- ECDHE_RSA_WITH_AES_128_GCM_SHA256  
+&nbsp;  \- ECDHE_ECDSA_WITH_AES_128_CBC_SHA256  
+&nbsp;  \- ECDHE_RSA_WITH_AES_128_CBC_SHA256  
+&nbsp;  \- ECDHE_ECDSA_WITH_AES_128_CBC_SHA  
+&nbsp;  \- ECDHE_RSA_WITH_AES_128_CBC_SHA  
+&nbsp;  \- DHE_DSS_WITH_AES_128_GCM_SHA256  
+&nbsp;  \- DHE_RSA_WITH_AES_128_GCM_SHA256  
+&nbsp;  \- DHE_RSA_WITH_AES_128_CBC_SHA256  
+&nbsp;  \- DHE_DSS_WITH_AES_128_CBC_SHA256  
+&nbsp;  \- DHE_RSA_WITH_AES_128_CBC_SHA  
+&nbsp;  \- DHE_DSS_WITH_AES_128_CBC_SHA  
+&nbsp;  \- RSA_WITH_AES_128_GCM_SHA256  
+&nbsp;  \- RSA_WITH_AES_128_CBC_SHA256  
+&nbsp;  \- RSA_WITH_AES_128_CBC_SHA  
 server_name_indication: true  
 keystore_url: >-  
-  https://cloud.192.168.1.21.nip.io/api/orgs/6ec7d8cc-29f9-4c90-beb1-6f07871f67c8/keystores/9e237907-16b2-4190-8e56-59dc8d3a7129  
+&nbsp;  https://cloud.192.168.1.21.nip.io/api/orgs/6ec7d8cc-29f9-4c90-beb1-6f07871f67c8/keystores/9e237907-16b2-4190-8e56-59dc8d3a7129  
 truststore_url: >-  
-  https://cloud.192.168.1.21.nip.io/api/orgs/6ec7d8cc-29f9-4c90-beb1-6f07871f67c8/truststores/b4695ff9-a4dc-419d-93c9-3b98167c6ed1  
+&nbsp;  https://cloud.192.168.1.21.nip.io/api/orgs/6ec7d8cc-29f9-4c90-beb1-6f07871f67c8/truststores/b4695ff9-a4dc-419d-93c9-3b98167c6ed1  
 visibility:  
-  type: private  
+&nbsp;  type: private  
   
 Dependent calls:  
 keystore_url: `apic keystores:list -s <server> -o admin`  
