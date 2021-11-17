@@ -243,8 +243,8 @@ title: testapp
 state: enabled
 client_secret: mySecret
 client_id: myId
-catalog_url: https://dev2-apim.dvi1.ahfctoolkit.com/api/catalogs/57849fb1-34f7-45d4-beef-bf56aa1a0a86/b29e80ce-17ed-4c40-a0f3-583fea95a6d1
-consumer_org_url: https://dev2-apim.dvi1.ahfctoolkit.com/api/consumer-orgs/57849fb1-34f7-45d4-beef-bf56aa1a0a86/b29e80ce-17ed-4c40-a0f3-583fea95a6d1/a69d8a4c-c504-44bb-8767-c1a4b4b03bfb
+catalog_url: https://apic_url/api/catalogs/57849fb1-34f7-45d4-bf-bf56aaa86/b29ce-17ed-440-a0f3-583fe
+consumer_org_url: https://apic_url/api/consumer-orgs/57849fb1-34f7-45d4-bf-bf56aaa86/b29ce-17ed-440-a0f3-583fe/a69d8a4c-c504-44bb-8767-c1a4b4b03bfb
 ```  
 
 Dependent calls:  
@@ -259,7 +259,7 @@ Sample create_subscription.yaml:
 
 ```
 plan: default-plan
-product_url: https://dev2-apim.dvi1.ahfctoolkit.com/api/catalogs/57849fb1-34f7-45d4-beef-bf56aa1a0a86/b29e80ce-17ed-4c40-a0f3-583fea95a6d1/products/3d7e8f5c-c7a6-4905-8c30-d61e3c6ec7ba
+product_url: https://apic_url/api/catalogs/57849fb1-34f7-45d4-bf-bf56aaa86/b29ce-17ed-440-a0f3-583fe/products/3d7e8f5c-c7a6-4905-8c30-d61e3c6ec7ba
 ```  
 
 Dependent calls:  
