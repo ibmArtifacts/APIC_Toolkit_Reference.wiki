@@ -15,7 +15,7 @@ password: NEW_PASSWORD
 ```  
 
 ## Create Keystore  
-`apic keystores:create -s dev2-apim.dvi1.ahfctoolkit.com -o admin keystore.json`
+`apic keystores:create -s <cm_url> -o admin keystore.json`
 
 Sample keystore.json:  
 NOTICE: the private key and public cert content must be converted properly with the \n for line breaks in actual cryptos.  
@@ -191,7 +191,7 @@ owner_url: `apic users:list -s <server> -o admin --user-registry api-manager-lur
 How to get the realm: `apic identity-providers:list -s <server> --scope admin|provider`  
 
 ## Create Catalog
-`apic catalogs:create -s dev2-apim.dvi1.ahfctoolkit.com -o sfni catalog_create.yaml`  
+`apic catalogs:create -s <apim_url> -o sfni catalog_create.yaml`  
 
 Sample catalog_create.yaml:  
 ```
@@ -210,7 +210,7 @@ NOTE: If the “Catalog defaults” in the CM is set with a gateway already, the
 Sample configured-v5-east-gateway.yaml:  
 ```
 type: configured_gateway_service
-gateway_service_url: https://dev2-apim.dvi1.ahfctoolkit.com/api/orgs/57849fb1-34f7-45d4-beef-bf56aa1a0a86/gateway-services/34494951-2111-4de8-b64a-c5d4076cba31
+gateway_service_url: https://apic_url/api/orgs/57849fb1-34f7-45d4-bf-bf51aa86/gateway-services/34494951-2111-4de8-b4a-c5d4cba31
 ```
 
 Dependent calls:  
@@ -218,13 +218,13 @@ gateway_service_url: `apic gateway-services:list -s <server> -o admin --availabi
 NOTE: The *–-availability-zone* name should be used, and not the title of the availability-zone.  
 
 ##	Create Consumer Org  
-`apic consumer-orgs:create -s dev2-apim.dvi1.ahfctoolkit.com -o sfni -c test corg_create.yaml`  
+`apic consumer-orgs:create -s <apim_url> -o sfni -c test corg_create.yaml`  
 
 Sample corg_create.yaml:  
 ```
 name: corg-test
 title: corg-test
-owner_url: https://dev2-apim.dvi1.ahfctoolkit.com/api/user-registries/57849fb1-34f7-45d4-beef-bf56aa1a0a86/dbb1223b-3266-4a16-ae0c-e631df57c73d/users/f246cbaa-9082-4e83-8208-68c677da3323
+owner_url: https://apic_url/api/user-registries/549fb1-3f7-45d4-b-bfa0a86/dbb123b-3266-4a16-a0c-e631d/users/f24baa-9082-4e83-828-68da33
 ```  
 
 Dependent calls:  
