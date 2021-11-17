@@ -15,7 +15,7 @@ password: NEW_PASSWORD
 ## 1.3	Create Keystore  
 `apic keystores:create -s dev2-apim.dvi1.ahfctoolkit.com -o admin keystore.json`
 
-Content of keystore.json:  
+Sample keystore.json:  
 NOTICE: the private key and public cert content must be converted properly with the \n for line breaks in actual cryptos.  
 ```
 {  
@@ -30,7 +30,7 @@ NOTICE: the private key and public cert content must be converted properly with 
 ## 1.4	Create TLS Profile  
 `apic tls-server-profiles:create -s <server> -o admin new-server-profile.yaml`
 
-new-server-profile.yaml:
+Sample new-server-profile.yaml:  
 ```
 type: tls_server_profile  
 api_version: 2.0.0  
@@ -83,6 +83,62 @@ Dependent calls:
 keystore_url: `apic keystores:list -s <server> -o admin`  
 truststore_url: `apic truststores:list -s <server> -o admin`  
 
-  
+## 1.6	Topology: Register v5c Gateway Service
+`apic gateway-services:create -s <server> -o admin --availability-zone <availability-zone-default> v5c-gateway-service.yaml`  
+
+Sample v5c-gateway-service.yaml:
+```
+type: gateway_service
+api_version: 2.0.0
+name: v5c-gateway-service
+title: v5c-gateway-service
+gateway_service_type: datapower-gateway
+endpoint: 'https://192.168.1.44:3000'
+api_endpoint_base: 'https://192.168.1.44:9443'
+tls_client_profile_url: >-
+  https://cloud.192.168.1.21.nip.io/api/orgs/6ec7d8cc-29f9-4c90-beb1-6f07871f67c8/tls-client-profiles/c3c73996-634c-4c05-a341-cb8441cfd$
+sni:
+  - host: '*'
+    tls_server_profile_url: >-
+      https://cloud.192.168.1.21.nip.io/api/orgs/6ec7d8cc-29f9-4c90-beb1-6f07871f67c8/tls-server-profiles/6afede02-865d-43d5-a83d-fda35$
+visibility:
+  type: public
+availability_zone_url: >-
+  https://cloud.192.168.1.21.nip.io/api/orgs/6ec7d8cc-29f9-4c90-beb1-6f07871f67c8/availability-zones/4ae140f8-b376-4b2a-afe3-f112b4a5d3$
+org_url: >-
+  https://cloud.192.168.1.21.nip.io/api/orgs/6ec7d8cc-29f9-4c90-beb1-6f07871f67c8
+```
+Dependent calls:  
+tls_client_profile_url: `apic tls-client-profiles:list-all -s <server> -o admin`  
+tls_server_profile_url: `apic tls-server-profiles:list-all -s <server> -o admin`  
+availability_zone_url: `apic availability-zones:list -s <server> -o admin`  
+org_url: `apic orgs:list -s <server> --my`  
+
+## 1.7	Topology: Associate Analytics Service  
+`apic analytics-services:create -s server -o admin --availability-zone <availability-zone-default> analytics.yaml`  
+
+Sample analytics.yaml:  
+```
+type: analytics_service
+api_version: 2.0.0
+name: analytics
+title: analytics
+endpoint: 'https://analytics-client.192.168.1.22.nip.io'
+ingestion_endpoint: 'https://analytics-ingestion.192.168.1.22.nip.io'
+ingestion_endpoint_tls_client_profile_url: >-
+  https://cloud.192.168.1.21.nip.io/api/orgs/6ec7d8cc-29f9-4c90-beb1-6f07871f67c8/tls-client-profiles/a29f7523-eab0-45fe-a8ff-deaa17796898
+client_endpoint: 'https://analytics-client.192.168.1.22.nip.io'
+client_endpoint_tls_client_profile_url: >-
+  https://cloud.192.168.1.21.nip.io/api/orgs/6ec7d8cc-29f9-4c90-beb1-6f07871f67c8/tls-client-profiles/3a6307bf-c34e-4261-8f75-f48d8b811af0
+availability_zone_url: >-
+  https://cloud.192.168.1.21.nip.io/api/orgs/6ec7d8cc-29f9-4c90-beb1-6f07871f67c8/availability-zones/4ae140f8-b376-4b2a-afe3-f112b4a5d3b6
+org_url: >-
+  https://cloud.192.168.1.21.nip.io/api/orgs/6ec7d8cc-29f9-4c90-beb1-6f07871f67c8
+```
+Dependent calls:  
+ingestion_endpoint_tls_client_profile_url & client_endpoint_tls_client_profile_url: `apic tls-client-profiles:list-all -s <server> -o admin`  
+availability_zone_url: `apic availability-zones:list -s <server> -o admin`  
+org_url: `apic orgs:list -s <server> --my`  
+
 
 # APIM Configurations
