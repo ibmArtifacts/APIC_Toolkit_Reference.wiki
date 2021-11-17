@@ -9,8 +9,10 @@ How to get the realm: `apic identity-providers:list -s <server> --scope admin|pr
 
 Sample CHANGE_PASSWORD.yaml:
 
+```
 current_password: OLD_PASSWORD  
 password: NEW_PASSWORD  
+```  
 
 ## Create Keystore  
 `apic keystores:create -s dev2-apim.dvi1.ahfctoolkit.com -o admin keystore.json`
