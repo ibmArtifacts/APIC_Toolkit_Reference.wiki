@@ -2,7 +2,7 @@
 ##  Cloud Manager Login
 `apic login -s <cm_url> --realm <admin/default-idp-1> --username <username> --password <password>`
 
-How to get the realm: `apic identity-providers:list -s <server> --scope admin|provider`
+How to get the realm: `apic identity-providers:list -s <cm_url>--scope admin|provider`
 
 ## Reset Password
 `apic me:change-password -s server CHANGE_PASSWORD.yaml`
@@ -30,7 +30,7 @@ NOTICE: the private key and public cert content must be converted properly with 
 ```
 
 ## Create TLS Profile  
-`apic tls-server-profiles:create -s <server> -o admin new-server-profile.yaml`
+`apic tls-server-profiles:create -s <cm_url>-o admin new-server-profile.yaml`
 
 Sample new-server-profile.yaml:  
 ```
@@ -82,11 +82,11 @@ visibility:
   type: private  
 ```
 Dependent calls:  
-keystore_url: `apic keystores:list -s <server> -o admin`  
-truststore_url: `apic truststores:list -s <server> -o admin`  
+keystore_url: `apic keystores:list -s <cm_url>-o admin`  
+truststore_url: `apic truststores:list -s <cm_url>-o admin`  
 
 ## Topology: Register v5c Gateway Service
-`apic gateway-services:create -s <server> -o admin --availability-zone <availability-zone-default> v5c-gateway-service.yaml`  
+`apic gateway-services:create -s <cm_url>-o admin --availability-zone <availability-zone-default> v5c-gateway-service.yaml`  
 
 Sample v5c-gateway-service.yaml:
 ```
@@ -111,10 +111,10 @@ org_url: >-
   https://cloud.192.168.1.21.nip.io/api/orgs/6ec7d8cc-29f9-4c90-beb1-6f07871f67c8
 ```
 Dependent calls:  
-tls_client_profile_url: `apic tls-client-profiles:list-all -s <server> -o admin`  
-tls_server_profile_url: `apic tls-server-profiles:list-all -s <server> -o admin`  
-availability_zone_url: `apic availability-zones:list -s <server> -o admin`  
-org_url: `apic orgs:list -s <server> --my`  
+tls_client_profile_url: `apic tls-client-profiles:list-all -s <cm_url>-o admin`  
+tls_server_profile_url: `apic tls-server-profiles:list-all -s <cm_url>-o admin`  
+availability_zone_url: `apic availability-zones:list -s <cm_url>-o admin`  
+org_url: `apic orgs:list -s <cm_url>--my`  
 
 ## Topology: Associate Analytics Service  
 `apic analytics-services:create -s server -o admin --availability-zone <availability-zone-default> analytics.yaml`  
@@ -138,16 +138,16 @@ org_url: >-
   https://cloud.192.168.1.21.nip.io/api/orgs/6ec7d8cc-29f9-4c90-beb1-6f07871f67c8
 ```
 Dependent calls:  
-ingestion_endpoint_tls_client_profile_url & client_endpoint_tls_client_profile_url: `apic tls-client-profiles:list-all -s <server> -o admin`  
-availability_zone_url: `apic availability-zones:list -s <server> -o admin`  
-org_url: `apic orgs:list -s <server> --my`  
+ingestion_endpoint_tls_client_profile_url & client_endpoint_tls_client_profile_url: `apic tls-client-profiles:list-all -s <cm_url>-o admin`  
+availability_zone_url: `apic availability-zones:list -s <cm_url>-o admin`  
+org_url: `apic orgs:list -s <cm_url>--my`  
 
 ## Create new APIM ADMIN user  
 To verify whether the ADMIN user has been created in APIM: 
-`apic users:list -s <server> -o admin --user-registry api-manager-lur`  
+`apic users:list -s <cm_url>-o admin --user-registry api-manager-lur`  
 
 If ADMIN user is not listed, then create:  
-`apic users:create -s <server> -o admin --user-registry api-manager-lur create-apim-user.yaml`  
+`apic users:create -s <cm_url>-o admin --user-registry api-manager-lur create-apim-user.yaml`  
 
 Sample create-apim-user.yaml:  
 ```
@@ -182,13 +182,13 @@ owner_url: >-
 ```  
 
 Dependent calls:  
-owner_url: `apic users:list -s <server> -o admin --user-registry api-manager-lur`  
+owner_url: `apic users:list -s <cm_url>-o admin --user-registry api-manager-lur`  
 
 # APIM Toolkit Commands  
 
 ## API Manager Login  
 `apic login -s <apim_url> --realm <provider/default-idp-2> --username <username> --password <password>`  
-How to get the realm: `apic identity-providers:list -s <server> --scope admin|provider`  
+How to get the realm: `apic identity-providers:list -s <apim_url> --scope admin|provider`  
 
 ## Create Catalog
 `apic catalogs:create -s <apim_url> -o sfni catalog_create.yaml`  
@@ -205,7 +205,7 @@ summary: test catalog
 NOTE: If the “Catalog defaults” in the CM is set with a gateway already, then you will see the error  
 *Error: The Configured Gateway Service cannot be created with name ‘name_of_gateway’. Another resource of type configured_gateway_service (id: 65932f1d-4335-4b53-afc0-e39f6639b09d) already exists with the same name.*  
 
-`apic configured-gateway-services:create -s <server> -o <provider_org> -c <catalog> --scope catalog configured-v5-eat-gateway.yaml`
+`apic configured-gateway-services:create -s <apim_url> -o <provider_org> -c <catalog> --scope catalog configured-v5-eat-gateway.yaml`
 
 Sample configured-v5-east-gateway.yaml:  
 ```
@@ -214,7 +214,7 @@ gateway_service_url: https://apic_url/api/orgs/57849fb1-34f7-45d4-bf-bf51aa86/ga
 ```
 
 Dependent calls:  
-gateway_service_url: `apic gateway-services:list -s <server> -o admin --availability-zone <availability-zone> --scope org`  
+gateway_service_url: `apic gateway-services:list -s <apim_url> -o admin --availability-zone <availability-zone> --scope org`  
 NOTE: The *–-availability-zone* name should be used, and not the title of the availability-zone.  
 
 ##	Create Consumer Org  
@@ -228,10 +228,10 @@ owner_url: https://apic_url/api/user-registries/549fb1-3f7-45d4-b-bfa0a86/dbb123
 ```  
 
 Dependent calls:  
-owner_url: `apic users:list -s <server> -o <provider_org> -c <catalog> --scope catalog`  
+owner_url: `apic users:list -s <apim_url> -o <provider_org> -c <catalog> --scope catalog`  
 
 ## Create Application  
-`apic apps:create -s <server> -o <provider_org> -c <catalog> --consumer-org <consumer_org> appcred.yaml`  
+`apic apps:create -s <apim_url> -o <provider_org> -c <catalog> --consumer-org <consumer_org> appcred.yaml`  
 
 Sample appcred.yaml:  
 
@@ -248,12 +248,12 @@ consumer_org_url: https://apic_url/api/consumer-orgs/57849fb1-34f7-45d4-bf-bf56a
 ```  
 
 Dependent calls:  
-catalog url: `apic catalogs:list -s <server> -o <provider_org>`  
-consumer_org_url: `apic consumer-orgs:list -s <server> -o <provider_org> -c <catalog>`  
+catalog url: `apic catalogs:list -s <apim_url> -o <provider_org>`  
+consumer_org_url: `apic consumer-orgs:list -s <apim_url> -o <provider_org> -c <catalog>`  
 
 
 ##	Create Subscriptions  
-`apic subscriptions:create –s <server> –o <provider_org> –c <catalog> --app <application_name> –-consumer-org <consumer_organization> create_subscription.yaml`
+`apic subscriptions:create –s <apim_url> –o <provider_org> –c <catalog> --app <application_name> –-consumer-org <consumer_organization> create_subscription.yaml`
 
 Sample create_subscription.yaml:  
 
@@ -263,7 +263,5 @@ product_url: https://apic_url/api/catalogs/57849fb1-34f7-45d4-bf-bf56aaa86/b29ce
 ```  
 
 Dependent calls:  
-product_url: `apic products:list-all -s <server> -o <provider_org> -c <catalog> --scope catalog`  
-
-
+product_url: `apic products:list-all -s <apim_url> -o <provider_org> -c <catalog> --scope catalog`  
 
