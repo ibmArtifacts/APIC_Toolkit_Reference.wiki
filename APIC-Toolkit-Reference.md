@@ -1,4 +1,4 @@
-# Cloud Configurations
+# Cloud Manager Toolkit Commands  
 ##  Cloud Manager Login
 `apic login -s <cm_url> --realm <admin/default-idp-1> --username <username> --password <password>`
 
@@ -182,7 +182,7 @@ owner_url: >-
 Dependent calls:  
 owner_url: `apic users:list -s <server> -o admin --user-registry api-manager-lur`  
 
-# APIM Configurations
+# APIM Toolkit Commands  
 
 ## API Manager Login  
 `apic login -s <apim_url> --realm <provider/default-idp-2> --username <username> --password <password>`  
@@ -228,17 +228,12 @@ owner_url: https://dev2-apim.dvi1.ahfctoolkit.com/api/user-registries/57849fb1-3
 Dependent calls:  
 owner_url: `apic users:list -s <server> -o <provider_org> -c <catalog> --scope catalog`  
 
+## Create Application  
+`apic apps:create -s <server> -o <provider_org> -c <catalog> --consumer-org <consumer_org> appcred.yaml`  
 
+Sample appcred.yaml:  
 
-
-
-
-
-[in progress]
-2.7	Create Application
-apic apps:create -s <server> -o <provider_org> -c <catalog> --consumer-org <consumer_org> appcred.yaml
-
-appcred.yaml:
+```
 type: app
 api_version: 2.0.0
 name: testapp
@@ -248,53 +243,25 @@ client_secret: mySecret
 client_id: myId
 catalog_url: https://dev2-apim.dvi1.ahfctoolkit.com/api/catalogs/57849fb1-34f7-45d4-beef-bf56aa1a0a86/b29e80ce-17ed-4c40-a0f3-583fea95a6d1
 consumer_org_url: https://dev2-apim.dvi1.ahfctoolkit.com/api/consumer-orgs/57849fb1-34f7-45d4-beef-bf56aa1a0a86/b29e80ce-17ed-4c40-a0f3-583fea95a6d1/a69d8a4c-c504-44bb-8767-c1a4b4b03bfb
+```  
 
-Dependent calls:
-catalog url: apic catalogs:list -s <server> -o <provider_org>
-consumer_org_url: apic consumer-orgs:list -s <server> -o <provider_org> -c <catalog>
+Dependent calls:  
+catalog url: `apic catalogs:list -s <server> -o <provider_org>`  
+consumer_org_url: `apic consumer-orgs:list -s <server> -o <provider_org> -c <catalog>`  
 
-2.8	Replace Product
 
-2.9	Create Subscriptions
-apic subscriptions:create –s <server> –o <provider_org> –c <catalog> --app <application_name> –-consumer-org <consumer_organization> create_subscription.yaml
+##	Create Subscriptions  
+`apic subscriptions:create –s <server> –o <provider_org> –c <catalog> --app <application_name> –-consumer-org <consumer_organization> create_subscription.yaml`
 
-Sample create_subscription.yaml
+Sample create_subscription.yaml:  
+
+```
 plan: default-plan
 product_url: https://dev2-apim.dvi1.ahfctoolkit.com/api/catalogs/57849fb1-34f7-45d4-beef-bf56aa1a0a86/b29e80ce-17ed-4c40-a0f3-583fea95a6d1/products/3d7e8f5c-c7a6-4905-8c30-d61e3c6ec7ba
+```  
 
-Dependent calls:
-product_url: apic products:list-all -s <server> -o <provider_org> -c <catalog> --scope catalog
-2.10	Migrating Subscriptions
-apic products:migrate-subscriptions -s <server> -o <provider_org> --scope catalog <product_name:version> migrate_subscription_subset_file
-
-
-Dependent calls:
-List Products (if needed): apic products:list-all -s <server> -o <provider_org> -c <catalog> --scope catalog
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+Dependent calls:  
+product_url: `apic products:list-all -s <server> -o <provider_org> -c <catalog> --scope catalog`  
 
 
 
